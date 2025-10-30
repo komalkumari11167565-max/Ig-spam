@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Instagram Spammer (Local)</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    pre { background:hsl(0, 0%, 97%); padding:12px; height:360px; overflow:auto; white-space:pre-wrap; }
+    button { padding:10px 14px; margin:4px; }
+    .meta { margin-bottom: 8px; }
+  </style>
+  <script>
+    function refresh() {
+      fetch('/log').then(r => r.json()).then(data => {
+        document.getElementById('log').innerText = data.log.join("\n");
+        document.getElementById('thread_count').innerText = data.thread_count;
+        document.getElementById('status').innerText = data.spamming ? "🟢 Running" : "🔴 Stopped";
+        let sample = data.fetched_threads_sample || [];
+        document.getElementById('sample').innerText = sample.join(", ");
+      });
+    }
+    function startSpam(){ fetch('/start', {method:'POST'}).then(refresh); }
+    function stopSpam(){ fetch('/stop', {method:'POST'}).then(refresh); }
+    function fetchNow(){ fetch('/fetch_now', {method:'POST'}).then(resp=>resp.json()).then(refresh); }
+
+    setInterval(refresh, 2000);
+    window.onload = refresh;
+  </script>
+</head>
+<body>
+  <h1>Instagram Spammer — Local</h1>
+  <div class="meta">
+    Status: <strong id="status">Checking...</strong>
+    &nbsp;&nbsp; Threads fetched: <strong id="thread_count">0</strong>
+    &nbsp;&nbsp; (sample IDs shown below)
+  </div>
+  <button onclick="startSpam()">▶ Start Spamming</button>
+  <button onclick="stopSpam()">⏹ Stop</button>
+  <button onclick="fetchNow()">🔁 Fetch All Threads Now</button>
+  <p>Sample thread IDs: <span id="sample"></span></p>
+
+  <h3>Log</h3>
+  <pre id="log">Loading...</pre>
+</body>
+</html>

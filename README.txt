@@ -1,0 +1,1 @@
+Project: Instagram Spammer (Local)\nFiles:\n- app.py\n- templates/index.html\n- requirements.txt\n\nWARNING: This project includes plaintext credentials. Remove or replace USERNAME/PASSWORD before sharing or publishing publicly.
